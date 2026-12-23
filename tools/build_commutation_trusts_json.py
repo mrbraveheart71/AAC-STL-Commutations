@@ -1,0 +1,36 @@
+"""Trustee statements of the month (zip of the 48 commutation-trust CSVs) -> commutation_trusts.json for the RMBS-STL dashboard (STL tab, 'Commutations' panel).
+Usage: python build_commutation_trusts_json.py <dir with the extracted trustee CSVs> <out.json>
+Per trust: party, trust, class balances (Class I is a $100 placeholder). Per bond (CUSIP of the ARS / A-3-L bond Ambac holds): risk retention (O-RR), standing sell order bonds
+(legal documents, scaled by the trust factor) and MS II Class 2 (Ambac-owned ARS inventory). The dashboard adds Ambac's Clearwater units and splits exposure vs investments."""
+import csv, glob, json, os, sys
+d, out = sys.argv[1], sys.argv[2]
+PARTY = [("nc-iii-", "Morgan Stanley I"), ("nc-iv-", "LibreMax 2013"), ("nc-ix-", "Angelo Gordon 2024"), ("nc-v-", "LibreMax 2018"), ("nc-vi-", "Goldman II"),
+         ("nc-vii-", "Goldman III"), ("nc-viii-", "Goldman III"), ("ncv-", "Morgan Stanley II"), ("ncmslt-i-", "Goldman Sachs 2011"), ("ncslt-ii-", "Fortress 2011"),
+         ("ncsmlt-ii-", "Fortress 2011"), ("ncslt-", "Goldman Sachs 2011")]
+def party(fn):
+    return next(p for k, p in PARTY if fn.startswith(k))
+T, trusts, date = {}, [], None
+for f in sorted(glob.glob(os.path.join(d, "*.CSV"))):
+    fn = os.path.basename(f)[:-4]
+    rows = list(csv.DictReader(open(f, encoding="utf-8-sig", errors="replace")))
+    for r in rows: T[(fn[:-len("-12-02-2026")], r["Class"])] = (float(r["Ending Principal Balance"]), float(r["Ending Balance Factor"]))
+    date = rows[0]["PaymentDate"]
+    trusts.append({"party": party(fn), "trust": rows[0]["Deal Name"], "classes": [[r["Class"], r["CUSIP"], float(r["Ending Principal Balance"]), float(r["Ending Balance Factor"])] for r in rows]})
+def o(*k): return round(sum(T[(x, "O-RR")][0] for x in k), 2)
+def fc(k): return T[(k, "O-RR")][1]
+B = {  # cusip: name, O-RR trusts, factor trust, SSB original (docs), Class 2 trust
+ "63543NAN1": ("Master 2003-AR-13", ["nc-ix-ncmt-2003-ar-13"], None, 50000, None), "63543NAP6": ("Master 2003-AR-14", ["nc-ix-ncmt-2003-ar-14"], None, 50000, "ncv-ncmslt-2003-ar14"),
+ "63543NAQ4": ("Master 2005-AR-15", ["nc-ix-ncmt-2005-ar-15"], None, 50000, None), "63543NAR2": ("Master 2005-AR-16", ["nc-ix-ncmt-2005-ar-16"], None, 50000, None),
+ "63544BAB2": ("2007-3 A-3-L", ["nc-ix-2007-3-a-3-l"], None, 0, None), "63544CAB0": ("2007-4 A-3-L", ["nc-ix-2007-4-a-3-l"], None, 0, None),
+ "63544DAG7": ("2007-3 A-3-AR-3", ["nc-v-2007-3-cl-a-3-ar-3-ct"], "nc-v-2007-3-cl-a-3-ar-3-ct", 25000, None), "63544DAH5": ("2007-3 A-3-AR-4", ["nc-v-2007-3-cl-a-3-ar-4-ct"], "nc-v-2007-3-cl-a-3-ar-4-ct", 25000, None),
+ "63544DAJ1": ("2007-3 A-3-AR-5", [], None, 0, "ncv-ncslt-2007-3-a-3-ar5"), "63544DAK8": ("2007-3 A-3-AR-6", [], None, 0, "ncv-ncslt-2007-3-a3a6"),
+ "63544DAL6": ("2007-3 A-3-AR-7", ["nc-ix-2007-3-a-3-ar-7", "nc-v-2007-3-cl-a-3-ar-7-ct"], "nc-v-2007-3-cl-a-3-ar-7-ct", 50000, None),
+ "63544EAG5": ("2007-4 A-3-AR-3", ["nc-v-2007-4-cl-a-3-ar-3-ct"], "nc-v-2007-4-cl-a-3-ar-3-ct", 25000, None), "63544EAH3": ("2007-4 A-3-AR-4", ["nc-v-2007-4-cl-a-3-ar-4-ct"], "nc-v-2007-4-cl-a-3-ar-4-ct", 25000, None),
+ "63544EAJ9": ("2007-4 A-3-AR-5", [], None, 0, "ncv-ncslt-2007-4-a3a5"), "63544EAK6": ("2007-4 A-3-AR-6", [], None, 0, "ncv-ncslt-2007-4-a3-ar6"),
+ "63544EAL4": ("2007-4 A-3-AR-7", ["nc-ix-2007-4-a-3-ar-7", "nc-v-2007-4-cl-a-3-ar-7-ct"], None, 50000, None)}
+bonds = {}
+for c, (nm, files, ff, ssb, c2) in B.items():
+    bonds[c] = {"name": nm, "orr": o(*files) if files else 0.0, "ssb": round(ssb * (fc(ff) if ff else 1.0), 2), "class2": T[(c2, "2-O")][0] if c2 else 0.0}
+json.dump({"as_of": date, "source": "Trustee statements of " + date + " (48 commutation trusts), Ambac Claims Commutation Check - Nov 2026 data; SSB per legal documents scaled by trust factor",
+           "trusts": trusts, "bonds": bonds}, open(out, "w"), separators=(",", ":"))
+print(len(trusts), "trusts,", len(bonds), "bonds ->", out)
