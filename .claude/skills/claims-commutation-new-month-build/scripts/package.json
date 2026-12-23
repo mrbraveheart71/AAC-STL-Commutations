@@ -1,0 +1,10 @@
+{
+  "name": "claims-commutation-new-month-build",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pdfjs-dist": "^3.11.174",
+    "xlsx": "^0.18.5"
+  }
+}

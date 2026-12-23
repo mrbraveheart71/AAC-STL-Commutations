@@ -1,0 +1,30 @@
+counterparty,trust,legal_par_mm,intex_class_I_mm,intex_class_O_mm,status
+Fortress 2011,2003-AR-13,14.000,14.000,14.000,ties
+Fortress 2011,2003-AR-14,28.500,28.500,28.500,ties
+Fortress 2011,2005-AR-15,32.000,32.000,32.000,ties
+Fortress 2011,2005-AR-16,30.500,30.500,30.500,ties
+Fortress 2011,2007-3 A-3-AR-3,14.850,17.850,17.850,DIFF +3.000 (offsets A-3-AR-4; unexplained)
+Fortress 2011,2007-3 A-3-AR-4,33.575,30.575,30.575,DIFF -3.000 (offsets A-3-AR-3; unexplained)
+Fortress 2011,2007-3 A-3-AR-5,0.325,0.325,0.325,ties
+Fortress 2011,2007-3 A-3-AR-7,6.300,6.300,6.300,ties
+Fortress 2011,2007-4 A-2-AR-4,12.900,,,not in Intex list; Legal Names workbook says 11.0
+Fortress 2011,2007-4 A-3-AR-3,12.950,12.950,12.950,ties
+Fortress 2011,2007-4 A-3-AR-4,47.350,47.350,47.350,ties
+Fortress 2011,2007-4 A-3-AR-6,3.750,3.750,3.750,ties
+Fortress 2011,2007-4 A-3-AR-7,8.700,8.700,8.700,ties
+Libremax 2013,IV-A 2003-AR-13,9.950,9.950,9.950,ties
+Libremax 2013,IV-A 2005-AR-15,4.950,4.950,4.950,ties
+Libremax 2013,IV-A 2005-AR-16,4.950,4.950,4.950,ties
+Libremax 2013,IV-B 2003-AR-13,9.950,9.950,9.950,ties
+Libremax 2013,IV-B 2005-AR-15,4.950,4.950,4.950,ties
+Libremax 2013,IV-B 2005-AR-16,4.950,4.950,4.950,ties
+Morgan Stanley I,2003-AR-12,69.900,69.900,69.900,ties
+Morgan Stanley I,2007-3 A-3-L,45.000,45.000,45.000,ties
+Morgan Stanley I,2007-3 A-3-AR-2,34.500,34.500,34.500,ties
+Morgan Stanley I,2007-4 A-3-AR-2,31.650,31.650,31.650,ties
+Morgan Stanley I,2003-AR-11,71.700,,,not in Intex list
+Morgan Stanley I,2007-3 A-3-AR-1,61.800,,,not in Intex list
+Morgan Stanley I,2007-4 A-3-AR-1,34.200,,,not in Intex list
+Libremax 2018,2007-3 A-3-AR-3 (class 1),26.475,26.475,26.475,ties
+Goldman Sachs 2011,9 trusts incl. 2007-3 A-3-L 375.0,520.175,,,not in Intex list
+Angelo Gordon 2024,8 trusts (Class O owned bonds 3.4/6.45/7.45/6.95/26.4/47.1/1.975/3.675),,,,not in Intex list (list last updated 2021); certificates show unit counts only
