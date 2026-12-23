@@ -28,9 +28,10 @@ B = {  # cusip: name, O-RR trusts, factor trust, SSB original (docs), Class 2 tr
  "63544EAG5": ("2007-4 A-3-AR-3", ["nc-v-2007-4-cl-a-3-ar-3-ct"], "nc-v-2007-4-cl-a-3-ar-3-ct", 25000, None), "63544EAH3": ("2007-4 A-3-AR-4", ["nc-v-2007-4-cl-a-3-ar-4-ct"], "nc-v-2007-4-cl-a-3-ar-4-ct", 25000, None),
  "63544EAJ9": ("2007-4 A-3-AR-5", [], None, 0, "ncv-ncslt-2007-4-a3a5"), "63544EAK6": ("2007-4 A-3-AR-6", [], None, 0, "ncv-ncslt-2007-4-a3-ar6"),
  "63544EAL4": ("2007-4 A-3-AR-7", ["nc-ix-2007-4-a-3-ar-7", "nc-v-2007-4-cl-a-3-ar-7-ct"], None, 50000, None)}
+BOUGHT = {"63543NAN1": 100000, "63543NAP6": 100000, "63544EAG5": 75000}   # 2026 purchases per Clearwater trading history (AG 2003-AR-13 / -14 at 96.0 in Feb; 2007-4 A-3-AR-3 75,000 at 96.0 on 12/22): update when Ambac buys
 bonds = {}
 for c, (nm, files, ff, ssb, c2) in B.items():
-    bonds[c] = {"name": nm, "orr": o(*files) if files else 0.0, "ssb": round(ssb * (fc(ff) if ff else 1.0), 2), "class2": T[(c2, "2-O")][0] if c2 else 0.0}
+    bonds[c] = {"name": nm, "orr": o(*files) if files else 0.0, "ssb": round(ssb * (fc(ff) if ff else 1.0), 2), "class2": T[(c2, "2-O")][0] if c2 else 0.0, "bought": BOUGHT.get(c, 0)}
 json.dump({"as_of": date, "source": "Trustee statements of " + date + " (48 commutation trusts), Ambac Claims Commutation Check - Nov 2026 data; SSB per legal documents scaled by trust factor",
            "trusts": trusts, "bonds": bonds}, open(out, "w"), separators=(",", ":"))
 print(len(trusts), "trusts,", len(bonds), "bonds ->", out)
