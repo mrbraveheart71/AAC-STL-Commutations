@@ -1,0 +1,7 @@
+date,transaction,gordian_claims_paid,legal_document_amount,diff,source_of_legal_amount
+2012-10-08,Morgan Stanley I,38022730.00,38022698,32,Class I Consideration Letter 2012-09-12 (3 policies AB0676BE 19162900 + AB1114BE 12633200 + AB1115BE 6226630)
+2013-05-14,Libremax 2013,5756500.00,5756500,0,two Class I Consideration Letters 2878250 each
+2015-03-16,Morgan Stanley II,89010972.65,89010972.66,0.01,COMMUTATION TOTAL PAR AND PRICE_POST SECOND CLOSING.xlsx (commutation cost; 4/16/15 closing included in same total)
+2016-02-16,Goldman Sachs II,49996006.00,49996006,0,Class I Consideration Letter
+2016-03-21,Goldman Sachs III,36209396.00,36209396,0,Class I Consideration Letters 17466115 + 18743281
+2018-07-25,Libremax 2018,74114259.00,,,legal amount not yet found (closing memo wire figure unreadable)

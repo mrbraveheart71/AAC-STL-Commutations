@@ -28,3 +28,17 @@ Morgan Stanley I,2007-4 A-3-AR-1,34.200,,,not in Intex list
 Libremax 2018,2007-3 A-3-AR-3 (class 1),26.475,26.475,26.475,ties
 Goldman Sachs 2011,9 trusts incl. 2007-3 A-3-L 375.0,520.175,,,not in Intex list
 Angelo Gordon 2024,8 trusts (Class O owned bonds 3.4/6.45/7.45/6.95/26.4/47.1/1.975/3.675),,,,not in Intex list (list last updated 2021); certificates show unit counts only
+Libremax 2018,2007-3 A-3-AR-3,26.500,26.475,26.475,ties (Intex excl. 25k standing sell order bond)
+Libremax 2018,2007-3 A-3-AR-4,7.675,7.650,7.650,ties (excl. 25k SSO)
+Libremax 2018,2007-3 A-3-AR-7,35.700,35.675,35.675,ties (excl. 25k SSO)
+Libremax 2018,2007-4 A-3-AR-3,32.400,32.375,32.375,ties (excl. 25k SSO)
+Libremax 2018,2007-4 A-3-AR-4,16.850,16.825,16.825,ties (excl. 25k SSO; closing memo OCR reads 15.85 but DTC free-delivery shows 16.85)
+Libremax 2018,2007-4 A-3-AR-7,31.500,31.475,31.475,ties (excl. 25k SSO)
+Morgan Stanley II 2015,2003-AR-14 (cl1 13.2 + cl2 1.3),14.500,14.500,14.500,ties
+Morgan Stanley II 2015,2007-3 A-3-AR-5 (60.95+6.025),66.975,66.975,66.975,ties
+Morgan Stanley II 2015,2007-3 A-3-AR-6 (61.425+6.075),67.500,67.500,67.500,ties
+Morgan Stanley II 2015,2007-4 A-3-AR-5 (61.425+6.075),67.500,67.500,67.500,ties
+Morgan Stanley II 2015,2007-4 A-3-AR-6 (57.325+5.675),63.000,63.000,63.000,ties
+Goldman Sachs II 2016,2007-4 A-3-L,249.980031,249.980031,249.980031,ties (outstanding balance at closing; orig 256.456)
+Goldman Sachs III 2016,2007-3 A-3-L,87.330576,87.330576,87.330576,ties
+Goldman Sachs III 2016,2007-4 A-3-L,93.716403,93.716403,93.716403,ties (Intex 93.716403 rounded)
